@@ -1,0 +1,86 @@
+#include "Car.h"
+
+Car::Car() : Vehicle(), p_dConsume(10), p_dTankVolumn(55), p_dTankCurrent(27.5){
+}
+
+Car::Car(const string sName, const double dMaxSpeed)
+    :Vehicle(sName, dMaxSpeed), p_dConsume(10), p_dTankVolumn(55), p_dTankCurrent(27.5){
+
+}
+
+Car::Car(const string sName, const double dMaxSpeed, const double dConsume, const double dTankVolumn)
+	:Vehicle(sName, dMaxSpeed), p_dConsume(dConsume), p_dTankVolumn(dTankVolumn), p_dTankCurrent(dTankVolumn/2){
+
+}
+
+Car::Car(const Car& fCar) :					//Copykonstruktor
+	Vehicle(fCar),							//lade Kopieren von Name, Strecke, Zeit aus Fahrzeug und erstelle neue ID
+	p_dConsume(fCar.p_dConsume),		    //hier Fahrzeugspezfische Daten
+	p_dTankVolumn(fCar.p_dTankVolumn),
+	p_dTankCurrent(fCar.p_dTankCurrent){
+}
+
+double Car::dTank(const double dQuantity){
+	double dMaxTank = p_dTankVolumn - p_dTankCurrent;	
+	if (dQuantity <= dMaxTank)							
+	{
+		p_dTankCurrent += dQuantity;									
+		return dQuantity;												
+	}
+	else															
+	{
+		p_dTankCurrent += dMaxTank;						
+		return dMaxTank;								
+	}
+}
+
+Car::~Car(){
+
+}
+
+void Car::vSimulate(){
+	if (p_dTankCurrent > 0)
+	{
+		double dTempTotalDist = p_dTotalDistance;
+		Vehicle::vSimulate();
+		double dDist = p_dTotalDistance - dTempTotalDist;
+		p_dTankCurrent -= dDist * p_dConsume / 100;
+		if (p_dTankCurrent < 0)
+		{
+			p_dTankCurrent = 0.0;
+		}
+	}
+	else
+	{
+		p_dTime = dGlobalTime;
+	}
+}
+
+void Car::vOutput() const{
+	Vehicle::vOutput();							
+	cout << resetiosflags(ios::fixed)
+		<< setw(11) << setprecision(1) << setiosflags(ios::fixed) << dConsume() << " l"
+		<< setw(11) << setprecision(1) << setiosflags(ios::fixed) << p_dTankCurrent << " l";
+
+}
+
+ostream& Car::ostreamOutput(ostream& out) const{
+	Vehicle::ostreamOutput(out);
+	out << resetiosflags(ios::fixed)				
+		<< setw(11) << setprecision(1) << setiosflags(ios::fixed) << dConsume() << " l"
+		<< setw(11) << setprecision(1) << setiosflags(ios::fixed) << p_dTankCurrent << " l";
+	return out;
+
+}
+
+Car& Car::operator=(const Car& fCar){
+	Vehicle::operator=(fCar);            
+	p_dConsume = fCar.p_dConsume;     
+	p_dTankVolumn = fCar.p_dTankVolumn;
+	p_dTankCurrent = fCar.p_dTankCurrent;
+	return *this;
+}
+
+double Car::dConsume() const{
+	return p_dTotalDistance * p_dConsume / 100;
+}
