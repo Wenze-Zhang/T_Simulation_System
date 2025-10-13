@@ -15,6 +15,8 @@ public:
         return "The vehicle has reached the end of the road.";
     }
     
+
+    // read-only access to the private members
     Vehicle* getVehicle() const{
         return p_pVehicle;
     }

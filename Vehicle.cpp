@@ -15,19 +15,18 @@ Vehicle::Vehicle(const std::string sName) 			//Konstruktor mit string als Parame
 }
 
 Vehicle::Vehicle(const string sName, const double dMaxSpeed)
-	:p_sName(sName), p_dMaxSpeed((dMaxSpeed > 0.0) ? dMaxSpeed : 0.0), 
-    p_iID(p_iMaxID++), p_dTotalDistance(p_dTotalDistance = 0.0), 
-    p_dTotalTime(p_dTotalTime = 0.0), p_dTime(p_dTime = 0.0){
+	:p_dMaxSpeed((dMaxSpeed > 0.0) ? dMaxSpeed : 0.0), p_dTime(0.0), p_dTotalDistance(0.0), 
+    p_sName(sName), p_iID(p_iMaxID++), p_dTotalTime(0.0){
 
 }
 
 Vehicle::Vehicle(const Vehicle & fVehicle):
-	p_dTotalDistance(fVehicle.p_dTotalDistance),
-	p_dTime(fVehicle.p_dTime),
 	p_dMaxSpeed(fVehicle.p_dMaxSpeed),
-	p_dTotalTime(fVehicle.p_dTotalTime),
+	p_dTime(fVehicle.p_dTime),
+	p_dTotalDistance(fVehicle.p_dTotalDistance),
 	p_sName(fVehicle.p_sName),
-	p_iID(p_iMaxID++){
+	p_iID(p_iMaxID++),
+	p_dTotalTime(fVehicle.p_dTotalTime){
 
 }
 
@@ -36,7 +35,7 @@ Vehicle::~Vehicle(){
 }
 
 
-void Vehicle::vOutput(){
+void Vehicle::vOutput() const{
 	cout << resetiosflags(ios::left)
 		<< setw(5) << setiosflags(ios::left) << p_iID
 		<< setw(10) << p_sName
@@ -51,7 +50,9 @@ void Vehicle::vOutput(){
 
 
 void Vehicle::vSimulate(){
-	if (p_dTime == dGlobalTime) return; 
+	if (p_dTime == dGlobalTime) 
+		return; 
+		
 	double dTimeIntervall = dGlobalTime - p_dTime; 			//falls nein, berechne vergange Zeit
 	double dDist = dTimeIntervall * dSpeed(); 				// s = v_max * t
 	p_dTotalTime += dTimeIntervall; 		
@@ -59,7 +60,7 @@ void Vehicle::vSimulate(){
 	p_dTime = dGlobalTime; 									// synchronisiere Systembordzeit p_dTime
 }
 
-double Vehicle::dTank(double dQuantity){
+double Vehicle::dTank(double /* dQuantity */){
 	return 0.0;
 }
 
@@ -96,7 +97,7 @@ Vehicle& Vehicle::operator = (const Vehicle & fVehicle){
 	return *this; 
 }
 
-const void Vehicle::vKopf(){
+void Vehicle::vKopf(){
 	cout << setiosflags(ios::left) << setw(5) << "ID" << setw(10) << "Name" << setw(3) << ":"
 		<< setw(13) << "Max km/h" << setw(13) << "Total Distance"
 		<< setw(13) << "Akk Speed" << setw(13) << "GesVerbrauch" << setw(13) << "Tankinhalt" << endl;

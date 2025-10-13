@@ -1,4 +1,5 @@
 #include "Bike.h"
+#include <cmath>
 
 
 
@@ -10,6 +11,13 @@ Bike::Bike(const string sName, const double dMaxSpeed) : Vehicle(sName, dMaxSpee
 }
 
 Bike::Bike(const Bike& fBike) : Vehicle(fBike){
+}
+
+Bike& Bike::operator=(const Bike& fBike){
+	if (this != &fBike) {
+		Vehicle::operator=(fBike);
+	}
+	return *this;
 }
 
 Bike::~Bike(){

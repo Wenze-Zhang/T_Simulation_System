@@ -1,4 +1,5 @@
 #include "Car.h"
+#include <limits>
 
 Car::Car() : Vehicle(), p_dConsume(10), p_dTankVolumn(55), p_dTankCurrent(27.5){
 }
@@ -20,7 +21,14 @@ Car::Car(const Car& fCar) :					//Copykonstruktor
 	p_dTankCurrent(fCar.p_dTankCurrent){
 }
 
-double Car::dTank(const double dQuantity){
+double Car::dTank(double dQuantity){
+	if (dQuantity == std::numeric_limits<double>::infinity()) {
+		// 如果是无限大，则加满油箱
+		double dMaxTank = p_dTankVolumn - p_dTankCurrent;
+		p_dTankCurrent = p_dTankVolumn;
+		return dMaxTank;
+	}
+	
 	double dMaxTank = p_dTankVolumn - p_dTankCurrent;	
 	if (dQuantity <= dMaxTank)							
 	{

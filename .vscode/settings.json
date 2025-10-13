@@ -1,5 +1,19 @@
 {
+    "cmake.configureOnOpen": true,
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "cmake.generator": "Ninja",
+    "cmake.configureSettings": {
+        "CMAKE_EXPORT_COMPILE_COMMANDS": "ON"
+    },
+    "C_Cpp.default.configurationProvider": "ms-vscode.cmake-tools",
+    "C_Cpp.default.compileCommands": "${workspaceFolder}/build/compile_commands.json",
     "files.associations": {
-        "iosfwd": "cpp"
-    }
+        "*.h": "cpp",
+        "*.cpp": "cpp",
+        "*.ui": "xml"
+    },
+    "cmake.buildArgs": [
+        "--parallel"
+    ],
+    "cmake.parallelJobs": 0
 }

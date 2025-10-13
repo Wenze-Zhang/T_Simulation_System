@@ -16,16 +16,24 @@ public:
     Vehicle();
     Vehicle(const std::string sName);
     Vehicle(const std::string sName, const double dMaxSpeed);
+    Vehicle(const Vehicle& fVehicle);
     virtual ~Vehicle();
 
-    virtual void vOutput();
+    virtual void vOutput() const;
     virtual void vSimulate();
     virtual double dTank(double dQuantity);
     virtual double dSpeed() const;
     virtual std::ostream& ostreamOutput(std::ostream& out) const;
     bool operator < (const Vehicle & fVehicle) const;
     Vehicle & operator = (const Vehicle & fVehicle);
-	const static void vKopf();
+	static void vKopf();
+    
+    // 新增方法用于可视化支持
+    std::string getName() const { return p_sName; }
+    int getID() const { return p_iID; }
+    double getTotalDistance() const { return p_dTotalDistance; }
+    double getTotalTime() const { return p_dTotalTime; }
+    double getMaxSpeed() const { return p_dMaxSpeed; }
 
 
     protected:

@@ -1,9 +1,23 @@
 #include <iostream>
 #include <vector>
 #include <memory>
+#include <string>
+#include <cmath>
+#include <iomanip>
+#include <limits>
+
+// Qt includes
+#include <QtWidgets/QApplication>
+#include <QtCore/QCommandLineParser>
+#include <QtCore/QDir>
+
 #include "Vehicle.h"
 #include "Car.h"
 #include "Bike.h"
+#include "MainWindow.h"
+
+using namespace std;
+
 #define EPSILON 0.00000000001
 
 //Globale Zeit
@@ -63,7 +77,7 @@ void vMission_1a()
 		cout << endl;
 		Vehicle::vKopf();
 
-		for (int i = 0; i < vektor.size(); i++)
+		for (size_t i = 0; i < vektor.size(); i++)
 		{
 			vektor[i]->vSimulate();
 			vektor[i]->vOutput();
@@ -89,7 +103,7 @@ void vMission_2()
 		cout << endl;
 		Vehicle::vKopf();
 
-		for (int i = 0; i < allvektor.size(); i++)
+		for (size_t i = 0; i < allvektor.size(); i++)
 		{
 			allvektor[i]->vSimulate();
 			allvektor[i]->vOutput();
@@ -154,7 +168,7 @@ void vMission_2b()
 		double dTankVolumn = stod(sTankVolumn);
 		double dConsume = stod(sConsume);
 
-		allvektor.push_back(make_unique<Car>(sName, dMaxSpeed, dTankVolumn, dConsume));
+		allvektor.push_back(make_unique<Car>(sName, dMaxSpeed, dConsume, dTankVolumn));
 	}
 
 	//Einlesen der Fahrraeder  
@@ -183,7 +197,7 @@ void vMission_2b()
 		cout << endl;
 		Vehicle::vKopf();
 
-		for (int i = 0; i < allvektor.size(); i++)
+		for (size_t i = 0; i < allvektor.size(); i++)
 		{
 			allvektor[i]->vSimulate();
 			allvektor[i]->vOutput();
@@ -232,14 +246,143 @@ void vMission_3()
 	cout << "Vehicle 3 after: " << *pVehicle3 << endl;
 }
 
-int main()
+void showMenu() {
+	cout << "=== Traffic Simulation System ===" << endl;
+	cout << "Please select a mission to run:" << endl;
+	cout << "1. Mission 1 - Memory Management Demo" << endl;
+	cout << "2. Mission 1a - Basic Simulation" << endl;
+	cout << "3. Mission 2 - Polymorphism Demo" << endl;
+	cout << "4. Mission 2b - Interactive Simulation" << endl;
+	cout << "5. Mission 3 - Operator Overloading" << endl;
+	cout << "0. Exit Program" << endl;
+	cout << "=================================" << endl;
+	cout << "Enter your choice (0-5): ";
+	cout.flush(); // Force output to display
+}
+
+// 控制台模式运行函数
+int runConsoleMode()
 {
-	//vAufgabe_1();
-	//vAufgabe_1a();
-	vMission_2();
-	//vAufgabe_2a();
-	//vAufgabe_2b();
-	//vAufgabe_3();
-	cin.get();
+	// Force console output to flush immediately
+	cout.sync_with_stdio(false);
+	cin.tie(nullptr);
+	
+	int choice = 0;
+	bool continueProgram = true;
+	
+	cout << "Program started successfully!" << endl;
+	cout << "Welcome to Traffic Simulation System!" << endl;
+	cout << "Debug: About to show menu..." << endl << endl;
+	cout.flush(); // Force output to display
+	
+	while (continueProgram) {
+		showMenu();
+		
+		cin >> choice;
+		
+		// clear the input buffer
+		cin.clear();
+		cin.ignore(numeric_limits<streamsize>::max(), '\n');
+		
+		cout << endl;
+		
+		switch (choice) {
+			case 0:
+				cout << "Thank you for using Traffic Simulation System. Goodbye!" << endl;
+				continueProgram = false;
+				break;
+				
+			case 1:
+				cout << "=== Running Mission 1 - Memory Management Demo ===" << endl;
+				vMission_1();
+				cout << "=== Mission 1 Completed ===" << endl << endl;
+				break;
+				
+			case 2:
+				cout << "=== Running Mission 1a - Basic Simulation ===" << endl;
+				vMission_1a();
+				cout << "=== Mission 1a Completed ===" << endl << endl;
+				break;
+				
+			case 3:
+				cout << "=== Running Mission 2 - Polymorphism Demo ===" << endl;
+				vMission_2();
+				cout << "=== Mission 2 Completed ===" << endl << endl;
+				break;
+				
+			case 4:
+				cout << "=== Running Mission 2b - Interactive Simulation ===" << endl;
+				vMission_2b();
+				cout << "=== Mission 2b Completed ===" << endl << endl;
+				break;
+				
+			case 5:
+				cout << "=== Running Mission 3 - Operator Overloading ===" << endl;
+				vMission_3();
+				cout << "=== Mission 3 Completed ===" << endl << endl;
+				break;
+				
+			default:
+				cout << "Invalid choice! Please enter a number between 0-5." << endl << endl;
+				break;
+		}
+		
+		// If not exit option, ask to continue
+		if (continueProgram && choice >= 1 && choice <= 5) {
+			cout << "Press Enter to return to main menu...";
+			cin.get();
+			cout << endl;
+		}
+	}
+	
 	return 0;
+}
+
+int main(int argc, char *argv[])
+{
+	// 创建Qt应用程序
+	QApplication app(argc, argv);
+	
+	// 设置应用程序信息
+	app.setApplicationName("交通仿真系统");
+	app.setApplicationVersion("1.0");
+	app.setOrganizationName("Traffic Simulation Team");
+	
+	// 解析命令行参数
+	QCommandLineParser parser;
+	parser.setApplicationDescription("基于Qt的交通仿真可视化系统");
+	parser.addHelpOption();
+	parser.addVersionOption();
+	
+	// 添加控制台模式选项
+	QCommandLineOption consoleOption(QStringList() << "c" << "console",
+		"以控制台模式运行（不显示GUI界面）");
+	parser.addOption(consoleOption);
+	
+	parser.process(app);
+	
+	// 检查是否使用控制台模式
+	if (parser.isSet(consoleOption)) {
+		cout << "Running in console mode..." << endl;
+		return runConsoleMode();
+	}
+	
+	// GUI模式
+	cout << "Starting GUI mode..." << endl;
+	
+	try {
+		// 创建并显示主窗口
+		MainWindow window;
+		window.show();
+		
+		cout << "GUI application started successfully!" << endl;
+		
+		// 运行Qt事件循环
+		return app.exec();
+		
+	} catch (const std::exception& e) {
+		cout << "Error starting GUI application: " << e.what() << endl;
+		cout << "Falling back to console mode..." << endl;
+		return runConsoleMode();
+	}
 }

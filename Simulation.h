@@ -10,7 +10,9 @@ private:
     std::map<std::string, std::shared_ptr<Cross>> p_pCrosses;
     
 public:
-    Simulation() : dGlobalTime(0.0) {}
+    Simulation() : dGlobalTime(0.0) {
+        
+    }
     
     // 从配置文件加载交通网络
     void vLoadConfig(const std::string& sFileName);

@@ -19,14 +19,23 @@ public:
     void vConnect(const std::string& sName, std::shared_ptr<Cross> pEndCross, double dLength);
     
     // 处理车辆到达
-    void vGoIn(std::shared_ptr<Cross> pVehicle, double dStartTime);
+    void vGoIn(std::shared_ptr<Vehicle> pVehicle, double dStartTime);
     
     // 模拟交叉路口行为
-    void vSimulate();
+    virtual void vSimulate();
     
     // 选择下一条路
     std::shared_ptr<Road> pNextRoad(std::shared_ptr<Road> pCurrRoad);
     
     // 显示交叉路口状态
     void vOutput() const;
+    
+    // 获取交叉口名称
+    std::string getName() const;
+    
+    // 获取所有连接的道路
+    const std::map<std::string, std::shared_ptr<Road>>& getRoads() const;
+    
+    // 根据名称获取特定道路
+    std::shared_ptr<Road> getRoad(const std::string& roadName) const;
 };
