@@ -35,16 +35,16 @@ void Road::vGoOut(const Vehicle& vehicle)
 
 void Road::vSimulate()
 {
-    // 模拟道路上所有车辆的行为
+    // Simulate behavior of all vehicles on the road
     for (auto& vehicle : p_pVehicles) {
         if (vehicle) {
             vehicle->vSimulate();
             
-            // 检查车辆是否到达道路终点
+            // Check if vehicle has reached the end of the road
             if (vehicle->getTotalDistance() >= p_dLength) {
-                // 车辆到达终点，需要进入下一个交叉口
+                // Vehicle reached endpoint, needs to enter next intersection
                 if (p_pEndCross) {
-                    // 这里可以添加进入交叉口的逻辑
+                    // Logic for entering intersection can be added here
                     std::cout << "Vehicle " << vehicle->getName() 
                               << " reached end of road " << p_sName << std::endl;
                 }
@@ -52,7 +52,7 @@ void Road::vSimulate()
         }
     }
     
-    // 清理无效的车辆指针
+    // Clean up invalid vehicle pointers
     p_pVehicles.erase(
         std::remove_if(p_pVehicles.begin(), p_pVehicles.end(),
             [](const std::shared_ptr<Vehicle>& ptr) { return !ptr; }),

@@ -14,16 +14,16 @@ Car::Car(const string sName, const double dMaxSpeed, const double dConsume, cons
 
 }
 
-Car::Car(const Car& fCar) :					//Copykonstruktor
-	Vehicle(fCar),							//lade Kopieren von Name, Strecke, Zeit aus Fahrzeug und erstelle neue ID
-	p_dConsume(fCar.p_dConsume),		    //hier Fahrzeugspezfische Daten
+Car::Car(const Car& fCar) :					//Copy constructor
+	Vehicle(fCar),							//load copy of name, distance, time from vehicle and create new ID
+	p_dConsume(fCar.p_dConsume),		    //here vehicle-specific data
 	p_dTankVolumn(fCar.p_dTankVolumn),
 	p_dTankCurrent(fCar.p_dTankCurrent){
 }
 
 double Car::dTank(double dQuantity){
 	if (dQuantity == std::numeric_limits<double>::infinity()) {
-		// 如果是无限大，则加满油箱
+		// If it's infinity, fill the tank
 		double dMaxTank = p_dTankVolumn - p_dTankCurrent;
 		p_dTankCurrent = p_dTankVolumn;
 		return dMaxTank;

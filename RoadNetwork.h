@@ -8,14 +8,14 @@
 #include <map>
 #include <string>
 
-// 交通信号灯状态
+// Traffic light states
 enum class TrafficLightState {
     RED,
     YELLOW,
     GREEN
 };
 
-// 交通信号灯类
+// Traffic light class
 class TrafficLight {
 private:
     TrafficLightState m_state;
@@ -33,10 +33,10 @@ public:
     void setState(TrafficLightState state) { m_state = state; m_timeInCurrentState = 0.0; }
 };
 
-// 智能交叉口类（带交通信号灯）
+// Smart intersection class (with traffic lights)
 class SmartCross : public Cross {
 private:
-    std::map<std::string, TrafficLight> m_trafficLights; // 每个方向的信号灯
+    std::map<std::string, TrafficLight> m_trafficLights; // Traffic lights for each direction
     bool m_hasTrafficLights;
 
 public:
@@ -48,14 +48,14 @@ public:
     bool canVehiclePass(const std::string& fromDirection) const;
 };
 
-// 道路网络管理器
+// Road network manager
 class RoadNetwork {
 private:
     std::vector<std::shared_ptr<Cross>> m_crosses;
     std::vector<std::shared_ptr<Road>> m_roads;
     std::vector<std::shared_ptr<Vehicle>> m_vehicles;
     
-    // 预定义的网络布局
+    // Predefined network layouts
     void createCityLayout();
     void createHighwayLayout();
     void createComplexLayout();
@@ -64,42 +64,42 @@ public:
     RoadNetwork();
     ~RoadNetwork();
     
-    // 网络构建
+    // Network construction
     std::shared_ptr<Cross> addCross(const std::string& name, double x, double y, double fuelCapacity = 500.0);
     std::shared_ptr<Road> addRoad(const std::string& name, 
                                   std::shared_ptr<Cross> startCross, 
                                   std::shared_ptr<Cross> endCross, 
                                   double length);
     
-    // 车辆管理
+    // Vehicle management
     void addVehicle(std::shared_ptr<Vehicle> vehicle, std::shared_ptr<Road> startRoad);
     void removeVehicle(std::shared_ptr<Vehicle> vehicle);
     
-    // 仿真控制
+    // Simulation control
     void simulate(double deltaTime);
     void reset();
     
-    // 网络布局
+    // Network layout
     void loadLayout(const std::string& layoutType);
     
-    // 获取网络信息
+    // Get network information
     const std::vector<std::shared_ptr<Cross>>& getCrosses() const { return m_crosses; }
     const std::vector<std::shared_ptr<Road>>& getRoads() const { return m_roads; }
     const std::vector<std::shared_ptr<Vehicle>>& getVehicles() const { return m_vehicles; }
     
-    // 路径规划
+    // Path planning
     std::vector<std::shared_ptr<Road>> findPath(std::shared_ptr<Cross> start, std::shared_ptr<Cross> end);
     
-    // 统计信息
+    // Statistical information
     int getTotalVehicles() const { return m_vehicles.size(); }
     double getAverageSpeed() const;
     int getTrafficJamCount() const;
     
-    // 输出网络状态
+    // Output network status
     void printNetworkStatus() const;
 };
 
-// 车辆导航系统
+// Vehicle navigation system
 class VehicleNavigator {
 private:
     std::shared_ptr<RoadNetwork> m_network;

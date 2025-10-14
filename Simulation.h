@@ -14,20 +14,20 @@ public:
         
     }
     
-    // 从配置文件加载交通网络
+    // Load traffic network from configuration file
     void vLoadConfig(const std::string& sFileName);
     
-    // 保存和加载模拟状态
+    // Save and load simulation state
     void vSave(const std::string& sFileName);
     void vLoad(const std::string& sFileName);
     
-    // 运行模拟
+    // Run simulation
     void vRun(double dEndTime);
     
-    // 添加组件到模拟
+    // Add components to simulation
     void vAddCross(std::shared_ptr<Cross> pCross);
     
-    // 获取全局时间
+    // Get global time
     double getGlobalTime() const{
         return dGlobalTime;
     }

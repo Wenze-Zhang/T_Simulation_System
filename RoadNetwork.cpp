@@ -56,13 +56,13 @@ SmartCross::SmartCross(const std::string& sName, double dTankstelle, bool hasLig
     : Cross(sName, dTankstelle), m_hasTrafficLights(hasLights)
 {
     if (m_hasTrafficLights) {
-        // 初始化四个方向的交通信号灯
+        // Initialize traffic lights for four directions
         m_trafficLights["North"] = TrafficLight(30.0, 3.0, 25.0);
         m_trafficLights["South"] = TrafficLight(30.0, 3.0, 25.0);
         m_trafficLights["East"] = TrafficLight(25.0, 3.0, 30.0);
         m_trafficLights["West"] = TrafficLight(25.0, 3.0, 30.0);
         
-        // 设置初始状态（南北绿灯，东西红灯）
+        // Set initial state (North-South green, East-West red)
         m_trafficLights["North"].setState(TrafficLightState::GREEN);
         m_trafficLights["South"].setState(TrafficLightState::GREEN);
     }
@@ -71,13 +71,13 @@ SmartCross::SmartCross(const std::string& sName, double dTankstelle, bool hasLig
 void SmartCross::vSimulate()
 {
     if (m_hasTrafficLights) {
-        // 更新交通信号灯
+        // Update traffic lights
         for (auto& light : m_trafficLights) {
-            light.second.update(0.1); // 假设每次更新0.1秒
+            light.second.update(0.1); // Assume 0.1 second update interval
         }
     }
     
-    // 调用基类的仿真方法
+    // Call base class simulation method
     Cross::vSimulate();
 }
 
@@ -92,13 +92,13 @@ TrafficLightState SmartCross::getTrafficLightState(const std::string& direction)
     if (it != m_trafficLights.end()) {
         return it->second.getState();
     }
-    return TrafficLightState::GREEN; // 默认绿灯
+    return TrafficLightState::GREEN; // Default green light
 }
 
 bool SmartCross::canVehiclePass(const std::string& fromDirection) const
 {
     if (!m_hasTrafficLights) {
-        return true; // 没有信号灯，可以通过
+        return true; // No traffic lights, can pass
     }
     
     auto state = getTrafficLightState(fromDirection);
@@ -132,7 +132,7 @@ std::shared_ptr<Road> RoadNetwork::addRoad(const std::string& name,
     auto road = std::make_shared<Road>(name, length, startCross, endCross);
     m_roads.push_back(road);
     
-    // 将道路连接到起始交叉口
+    // Connect road to starting intersection
     if (startCross) {
         startCross->vConnect(name, endCross, length);
     }
@@ -161,20 +161,20 @@ void RoadNetwork::removeVehicle(std::shared_ptr<Vehicle> vehicle)
 
 void RoadNetwork::simulate(double deltaTime)
 {
-    // 避免未使用参数警告
+    // Avoid unused parameter warning
     (void)deltaTime;
     
-    // 仿真所有交叉口
+    // Simulate all intersections
     for (auto& cross : m_crosses) {
         cross->vSimulate();
     }
     
-    // 仿真所有道路
+    // Simulate all roads
     for (auto& road : m_roads) {
         road->vSimulate();
     }
     
-    // 清理无效的车辆指针
+    // Clean up invalid vehicle pointers
     m_vehicles.erase(
         std::remove_if(m_vehicles.begin(), m_vehicles.end(),
             [](const std::shared_ptr<Vehicle>& ptr) { return !ptr; }),
@@ -200,7 +200,7 @@ void RoadNetwork::loadLayout(const std::string& layoutType)
     } else if (layoutType == "complex") {
         createComplexLayout();
     } else {
-        createCityLayout(); // 默认城市布局
+        createCityLayout(); // Default city layout
     }
 }
 
@@ -208,10 +208,10 @@ void RoadNetwork::createCityLayout()
 {
     std::cout << "Creating city layout..." << std::endl;
     
-    // 创建一个3x3的城市网格
+    // Create a 3x3 city grid
     std::vector<std::vector<std::shared_ptr<Cross>>> grid(3, std::vector<std::shared_ptr<Cross>>(3));
     
-    // 创建交叉口
+    // Create intersections
     for (int i = 0; i < 3; ++i) {
         for (int j = 0; j < 3; ++j) {
             std::string name = "Cross_" + std::to_string(i) + "_" + std::to_string(j);
@@ -219,25 +219,25 @@ void RoadNetwork::createCityLayout()
         }
     }
     
-    // 创建水平道路
+    // Create horizontal roads
     for (int i = 0; i < 3; ++i) {
         for (int j = 0; j < 2; ++j) {
             std::string roadName = "H_Road_" + std::to_string(i) + "_" + std::to_string(j);
             addRoad(roadName, grid[i][j], grid[i][j+1], 1.5);
             
-            // 创建反向道路
+            // Create reverse road
             std::string reverseRoadName = "H_Road_" + std::to_string(i) + "_" + std::to_string(j) + "_Rev";
             addRoad(reverseRoadName, grid[i][j+1], grid[i][j], 1.5);
         }
     }
     
-    // 创建垂直道路
+    // Create vertical roads
     for (int i = 0; i < 2; ++i) {
         for (int j = 0; j < 3; ++j) {
             std::string roadName = "V_Road_" + std::to_string(i) + "_" + std::to_string(j);
             addRoad(roadName, grid[i][j], grid[i+1][j], 1.8);
             
-            // 创建反向道路
+            // Create reverse road
             std::string reverseRoadName = "V_Road_" + std::to_string(i) + "_" + std::to_string(j) + "_Rev";
             addRoad(reverseRoadName, grid[i+1][j], grid[i][j], 1.8);
         }
@@ -250,18 +250,18 @@ void RoadNetwork::createHighwayLayout()
 {
     std::cout << "Creating highway layout..." << std::endl;
     
-    // 创建高速公路布局
+    // Create highway layout
     auto cross1 = addCross("Highway_Start", 0, 0, 1000.0);
     auto cross2 = addCross("Highway_Junction1", 500, 0, 800.0);
     auto cross3 = addCross("Highway_Junction2", 1000, 0, 800.0);
     auto cross4 = addCross("Highway_End", 1500, 0, 1000.0);
     
-    // 主干道
+    // Main highway
     addRoad("Highway_Main_1", cross1, cross2, 5.0);
     addRoad("Highway_Main_2", cross2, cross3, 5.0);
     addRoad("Highway_Main_3", cross3, cross4, 5.0);
     
-    // 支路
+    // Side roads
     auto cross5 = addCross("Side_Cross_1", 500, 300, 500.0);
     auto cross6 = addCross("Side_Cross_2", 1000, -300, 500.0);
     
@@ -275,14 +275,14 @@ void RoadNetwork::createComplexLayout()
 {
     std::cout << "Creating complex layout..." << std::endl;
     
-    // 结合城市和高速公路的复杂布局
+    // Complex layout combining city and highway
     createCityLayout();
     
-    // 添加额外的高速公路连接
+    // Add additional highway connections
     auto highway_start = addCross("Highway_Entry", -200, 100, 1200.0);
     auto highway_end = addCross("Highway_Exit", 600, 100, 1200.0);
     
-    // 连接到城市网格
+    // Connect to city grid
     if (!m_crosses.empty()) {
         addRoad("Highway_Connection_1", highway_start, m_crosses[0], 4.0);
         addRoad("Highway_Connection_2", m_crosses[2], highway_end, 4.0);
@@ -293,7 +293,7 @@ void RoadNetwork::createComplexLayout()
 
 std::vector<std::shared_ptr<Road>> RoadNetwork::findPath(std::shared_ptr<Cross> start, std::shared_ptr<Cross> end)
 {
-    // 简单的BFS路径查找算法
+    // Simple BFS path finding algorithm
     std::vector<std::shared_ptr<Road>> path;
     
     if (!start || !end || start == end) {
@@ -312,11 +312,11 @@ std::vector<std::shared_ptr<Road>> RoadNetwork::findPath(std::shared_ptr<Cross> 
         queue.pop();
         
         if (current == end) {
-            // 重建路径
+            // Reconstruct path
             auto node = end;
             while (parentRoad.find(node) != parentRoad.end()) {
                 path.insert(path.begin(), parentRoad[node]);
-                // 找到这条路的起始交叉口
+                // Find the starting intersection of this road
                 for (auto& cross : m_crosses) {
                     auto roads = cross->getRoads();
                     for (auto& roadPair : roads) {
@@ -331,7 +331,7 @@ std::vector<std::shared_ptr<Road>> RoadNetwork::findPath(std::shared_ptr<Cross> 
             break;
         }
         
-        // 探索相邻的交叉口
+        // Explore adjacent intersections
         auto roads = current->getRoads();
         for (auto& roadPair : roads) {
             auto road = roadPair.second;
@@ -367,10 +367,10 @@ int RoadNetwork::getTrafficJamCount() const
     int jamCount = 0;
     
     for (const auto& road : m_roads) {
-        // 避免未使用变量警告
+        // Avoid unused variable warning
         (void)road;
-        // 简单的拥堵检测：如果道路上车辆密度过高
-        // 这里需要访问道路上的车辆数量，可能需要在Road类中添加相应方法
+        // Simple traffic jam detection: if vehicle density on road is too high
+        // Need to access vehicle count on road, may require adding corresponding methods in Road class
     }
     
     return jamCount;
@@ -405,8 +405,8 @@ VehicleNavigator::VehicleNavigator(std::shared_ptr<RoadNetwork> network, std::sh
 
 void VehicleNavigator::setDestination(std::shared_ptr<Cross> destination)
 {
-    // 这里需要确定车辆当前位置，然后规划路径
-    // 简化实现：假设车辆在第一个交叉口
+    // Need to determine vehicle's current position, then plan route
+    // Simplified implementation: assume vehicle is at first intersection
     if (!m_network->getCrosses().empty()) {
         auto start = m_network->getCrosses()[0];
         m_currentPath = m_network->findPath(start, destination);
@@ -429,9 +429,9 @@ bool VehicleNavigator::hasReachedDestination() const
 
 void VehicleNavigator::updatePosition(double distance)
 {
-    // 避免未使用参数警告
+    // Avoid unused parameter warning
     (void)distance;
     
-    // 更新车辆在当前路径上的位置
-    // 这里可以添加更复杂的位置跟踪逻辑
+    // Update vehicle position on current path
+    // More complex position tracking logic can be added here
 }

@@ -1,15 +1,15 @@
 #include "Vehicle.h"
 
-//Initialisierung der statische Variable iMaxID
+//Initialization of static variable iMaxID
 int Vehicle::p_iMaxID = 1;
 
 
-Vehicle::Vehicle() 				//Implementierung der Default Konstruktor == Initialisierungsliste mit Elemente
+Vehicle::Vehicle() 				//Implementation of Default Constructor == Initialization list with elements
 	:p_sName(""), p_iID(p_iMaxID++){
 
 }
 
-Vehicle::Vehicle(const std::string sName) 			//Konstruktor mit string als Parameter
+Vehicle::Vehicle(const std::string sName) 			//Constructor with string as parameter
 	:p_sName(sName), p_iID(p_iMaxID++){
 	std::cout << "Vehicle: " << p_sName << " with ID:  " << p_iID << " is generated." << endl;
 }
@@ -53,11 +53,11 @@ void Vehicle::vSimulate(){
 	if (p_dTime == dGlobalTime) 
 		return; 
 		
-	double dTimeIntervall = dGlobalTime - p_dTime; 			//falls nein, berechne vergange Zeit
+	double dTimeIntervall = dGlobalTime - p_dTime; 			//if no, calculate elapsed time
 	double dDist = dTimeIntervall * dSpeed(); 				// s = v_max * t
 	p_dTotalTime += dTimeIntervall; 		
 	p_dTotalDistance += dDist;
-	p_dTime = dGlobalTime; 									// synchronisiere Systembordzeit p_dTime
+	p_dTime = dGlobalTime; 									// synchronize system time p_dTime
 }
 
 double Vehicle::dTank(double /* dQuantity */){
@@ -100,7 +100,7 @@ Vehicle& Vehicle::operator = (const Vehicle & fVehicle){
 void Vehicle::vKopf(){
 	cout << setiosflags(ios::left) << setw(5) << "ID" << setw(10) << "Name" << setw(3) << ":"
 		<< setw(13) << "Max km/h" << setw(13) << "Total Distance"
-		<< setw(13) << "Akk Speed" << setw(13) << "GesVerbrauch" << setw(13) << "Tankinhalt" << endl;
+		<< setw(13) << "Current Speed" << setw(13) << "Total Consumption" << setw(13) << "Tank Content" << endl;
 	cout << "------------------------------------------------------------------------------------" << endl;
 }
 

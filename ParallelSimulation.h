@@ -13,7 +13,7 @@ private:
     bool p_bBeendet;
     size_t p_iThreadCount;
     
-    // 工作线程函数
+    // Worker thread function
     void workerThread(size_t startIdx, size_t endIdx);
     
 public:
@@ -21,9 +21,9 @@ public:
     
     ~ParallelSimulation();
     
-    // 启动并行模拟
+    // Start parallel simulation
     void vStart(double dEndzeit);
     
-    // 等待模拟完成
+    // Wait for simulation completion
     void vWaitForCompletion();
 };

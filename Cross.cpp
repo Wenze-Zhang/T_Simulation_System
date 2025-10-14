@@ -12,7 +12,7 @@ Cross::Cross(const std::string& sName, double dTankstelle)
 
 void Cross::vConnect(const std::string& sRoadName, std::shared_ptr<Cross> pEndCross, double dLength)
 {
-    // 创建连接到另一个交叉口的道路
+    // Create road connecting to another intersection
     auto road = std::make_shared<Road>(sRoadName, dLength, 
                                        std::shared_ptr<Cross>(this), pEndCross);
     p_pWege[sRoadName] = road;
@@ -29,10 +29,10 @@ void Cross::vGoIn(std::shared_ptr<Vehicle> pVehicle, double dStartTime)
                   << " arrived at cross " << p_sName 
                   << " at time " << dStartTime << std::endl;
         
-        // 如果车辆需要加油且交叉口有加油站
+        // If vehicle needs refueling and intersection has gas station
         if (p_dTankstelle > 0) {
-            // 这里可以添加加油逻辑
-            pVehicle->dTank(20.0); // 加20升油
+            // Refueling logic can be added here
+            pVehicle->dTank(20.0); // Refuel 20 liters
             std::cout << "Vehicle " << pVehicle->getName() << " refueled at " << p_sName << std::endl;
         }
     }
@@ -40,14 +40,14 @@ void Cross::vGoIn(std::shared_ptr<Vehicle> pVehicle, double dStartTime)
 
 void Cross::vSimulate()
 {
-    // 处理交叉口的车辆
+    // Handle vehicles at intersection
     for (auto it = p_pVehicles.begin(); it != p_pVehicles.end();) {
         auto vehicle = *it;
         if (vehicle) {
-            // 选择下一条道路
-            auto nextRoad = pNextRoad(nullptr); // 随机选择道路
+            // Select next road
+            auto nextRoad = pNextRoad(nullptr); // Randomly select road
             if (nextRoad) {
-                // 车辆进入下一条道路
+                // Vehicle enters next road
                 nextRoad->vGoIn(vehicle);
                 it = p_pVehicles.erase(it);
                 std::cout << "Vehicle " << vehicle->getName() 
@@ -67,7 +67,7 @@ std::shared_ptr<Road> Cross::pNextRoad(std::shared_ptr<Road> /* pCurrRoad */)
         return nullptr;
     }
     
-    // 简单的随机选择策略
+    // Simple random selection strategy
     std::random_device rd;
     std::mt19937 gen(rd());
     std::uniform_int_distribution<> dis(0, p_pWege.size() - 1);

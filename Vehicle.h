@@ -28,7 +28,7 @@ public:
     Vehicle & operator = (const Vehicle & fVehicle);
 	static void vKopf();
     
-    // 新增方法用于可视化支持
+    // New methods for visualization support
     std::string getName() const { return p_sName; }
     int getID() const { return p_iID; }
     double getTotalDistance() const { return p_dTotalDistance; }
