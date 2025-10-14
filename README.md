@@ -57,20 +57,10 @@ T_Simulation_System/
 - Multi-threading capable compiler (GCC 4.9+, MSVC 2015+, Clang 3.4+)
 
 ### Build Instructions
-```bash
-# Using g++
-g++ -std=c++11 -pthread *.cpp -o traffic_simulation
 
-# Or using Visual Studio
-# Open project in Visual Studio and build
-```
+Open project in Visual Studio and build.
 
-### Running the Program
-```bash
-./traffic_simulation
-```
-
-The program displays an interactive menu with the following demo tasks:
+Interactive menu with the following demo tasks:
 
 1. **Mission 1** - Memory Management Demo: Showcases smart pointer usage
 2. **Mission 1a** - Basic Simulation: Simple vehicle simulation demonstration
@@ -199,49 +189,9 @@ auto aggressiveBehavior = make_shared<AggressiveBehavior>();
 - Intelligent caching to reduce redundant calculations
 - Optimized data structures for faster access
 
-## Future Development
-
-### Planned Features
-- [ ] Graphical User Interface (GUI)
-- [ ] Real-time 3D visualization
-- [ ] Machine learning-driven intelligent traffic optimization
-- [ ] Network communication for distributed simulation
+## Planned Features
+- [ ] Graphical User Interface (Qt)
 - [ ] More vehicle types (buses, trucks, etc.)
 - [ ] Weather and environmental factor simulation
 - [ ] Traffic accident simulation
 
-### Extension Directions
-- **Intelligent Transportation Systems**: Integrate AI algorithms for traffic flow optimization
-- **Big Data Analytics**: Support large-scale traffic data processing
-- **Cloud Computing**: Support cloud-based distributed simulation
-- **IoT Integration**: Connect with real traffic equipment
-
-## Contributing
-
-Issues and Pull Requests are welcome to improve the project!
-
-### Development Environment Setup
-1. Clone the project locally
-2. Ensure C++11 compilation environment
-3. Run tests to ensure functionality
-4. Maintain consistent code style before submitting
-
-### Code Standards
-- Use camelCase naming convention
-- Add appropriate comments
-- Follow RAII principles
-- Prefer smart pointers
-
-## License
-
-This project is licensed under the MIT License. See LICENSE file for details.
-
-## Contact
-
-For questions or suggestions, please contact via:
-- Submit GitHub Issues
-- Email project maintainers
-
----
-
-*This project is a traffic simulation system for educational and research purposes, demonstrating the application of modern C++ in complex system modeling.*
