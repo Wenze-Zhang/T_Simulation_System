@@ -10,25 +10,25 @@ This is an object-oriented traffic simulation system developed in C++, designed 
 
 ## Core Features
 
-### 🚗 Vehicle System
+### Vehicle System
 - **Polymorphic Vehicle Types**: Supports Cars and Bikes with distinct behaviors
 - **Intelligent Behavior Patterns**: Normal, aggressive, and conservative driving modes
 - **Fuel Management**: Cars feature tank capacity and fuel consumption calculations
 - **Operator Overloading**: Support for vehicle object comparison and assignment operations
 
-### 🛣️ Road Network
+### Road Network
 - **Smart Intersections**: Intelligent crossroads with traffic light control
 - **Multi-lane Roads**: Configurable lane count and speed limits
 - **Path Planning**: Automatic optimal route finding navigation system
 - **Traffic Density Monitoring**: Real-time traffic congestion detection
 
-### ⚡ Simulation Engine
+### Simulation Engine
 - **Parallel Simulation**: Multi-threaded parallel computing for enhanced performance
 - **Real-time Simulation**: Precise simulation based on global time
 - **State Persistence**: Save/load simulation states
 - **Configuration File Support**: Define complex traffic networks through configuration files
 
-### 📊 Data Analytics
+### Data Analytics
 - **Traffic Statistics**: Vehicle count, average speed, congestion statistics
 - **Performance Monitoring**: Simulation performance and thread usage monitoring
 - **Visualization Support**: Data interfaces for graphical user interfaces
