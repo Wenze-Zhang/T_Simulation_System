@@ -1,30 +1,34 @@
 # Traffic Simulation System
 
+**Language**: English | [中文版 (Chinese)](./README_zh.md)
+
+---
+
 ## Project Overview
 
 This is an object-oriented traffic simulation system developed in C++, designed to simulate real-world traffic flow, vehicle behavior, and road networks. The system leverages modern C++ features and supports multiple vehicle types, complex road networks, and intelligent traffic management.
 
 ## Core Features
 
-### Vehicle System
+### 🚗 Vehicle System
 - **Polymorphic Vehicle Types**: Supports Cars and Bikes with distinct behaviors
 - **Intelligent Behavior Patterns**: Normal, aggressive, and conservative driving modes
 - **Fuel Management**: Cars feature tank capacity and fuel consumption calculations
 - **Operator Overloading**: Support for vehicle object comparison and assignment operations
 
-### Road Network
+### 🛣️ Road Network
 - **Smart Intersections**: Intelligent crossroads with traffic light control
 - **Multi-lane Roads**: Configurable lane count and speed limits
 - **Path Planning**: Automatic optimal route finding navigation system
 - **Traffic Density Monitoring**: Real-time traffic congestion detection
 
-### Simulation Engine
+### ⚡ Simulation Engine
 - **Parallel Simulation**: Multi-threaded parallel computing for enhanced performance
 - **Real-time Simulation**: Precise simulation based on global time
 - **State Persistence**: Save/load simulation states
 - **Configuration File Support**: Define complex traffic networks through configuration files
 
-### Data Analytics
+### 📊 Data Analytics
 - **Traffic Statistics**: Vehicle count, average speed, congestion statistics
 - **Performance Monitoring**: Simulation performance and thread usage monitoring
 - **Visualization Support**: Data interfaces for graphical user interfaces
@@ -53,8 +57,18 @@ T_Simulation_System/
 - Multi-threading capable compiler (GCC 4.9+, MSVC 2015+, Clang 3.4+)
 
 ### Build Instructions
-Open project in Visual Studio and build
+```bash
+# Using g++
+g++ -std=c++11 -pthread *.cpp -o traffic_simulation
 
+# Or using Visual Studio
+# Open project in Visual Studio and build
+```
+
+### Running the Program
+```bash
+./traffic_simulation
+```
 
 The program displays an interactive menu with the following demo tasks:
 
@@ -185,7 +199,9 @@ auto aggressiveBehavior = make_shared<AggressiveBehavior>();
 - Intelligent caching to reduce redundant calculations
 - Optimized data structures for faster access
 
-## Planned Features
+## Future Development
+
+### Planned Features
 - [ ] Graphical User Interface (GUI)
 - [ ] Real-time 3D visualization
 - [ ] Machine learning-driven intelligent traffic optimization
@@ -194,3 +210,38 @@ auto aggressiveBehavior = make_shared<AggressiveBehavior>();
 - [ ] Weather and environmental factor simulation
 - [ ] Traffic accident simulation
 
+### Extension Directions
+- **Intelligent Transportation Systems**: Integrate AI algorithms for traffic flow optimization
+- **Big Data Analytics**: Support large-scale traffic data processing
+- **Cloud Computing**: Support cloud-based distributed simulation
+- **IoT Integration**: Connect with real traffic equipment
+
+## Contributing
+
+Issues and Pull Requests are welcome to improve the project!
+
+### Development Environment Setup
+1. Clone the project locally
+2. Ensure C++11 compilation environment
+3. Run tests to ensure functionality
+4. Maintain consistent code style before submitting
+
+### Code Standards
+- Use camelCase naming convention
+- Add appropriate comments
+- Follow RAII principles
+- Prefer smart pointers
+
+## License
+
+This project is licensed under the MIT License. See LICENSE file for details.
+
+## Contact
+
+For questions or suggestions, please contact via:
+- Submit GitHub Issues
+- Email project maintainers
+
+---
+
+*This project is a traffic simulation system for educational and research purposes, demonstrating the application of modern C++ in complex system modeling.*
